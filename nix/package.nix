@@ -1,15 +1,15 @@
 { stdenvNoCC, fetchurl, lib }:
 let
   artifacts = {
-    x86_64-linux = { arch = "amd64"; sha256 = "3c5800f2839012cfbc9ca511ecc3756d16bd0b74aaa4eac2891292196fd9ab2c"; };
-    aarch64-linux = { arch = "arm64"; sha256 = "a20bf36c7497d8edac37795bc857c61212601885400f946b1a8c3b7ac1c53811"; };
+    x86_64-linux = { arch = "amd64"; sha256 = "40cf39375a36609fea0acc357aecd126516d43ae1f415d284b5caf41a58ac817"; };
+    aarch64-linux = { arch = "arm64"; sha256 = "5a617d3159fe3940786a39cd09f71e6b40eacf7b6d7d9681f742c2f194f145c9"; };
   };
   artifact = artifacts.${stdenvNoCC.hostPlatform.system};
 in stdenvNoCC.mkDerivation {
   pname = "tunnex-cli";
-  version = "0.1.52";
+  version = "0.1.53";
   src = fetchurl {
-    url = "https://github.com/tunnexio/tunnex/releases/download/v0.1.52/tnx-linux-${artifact.arch}";
+    url = "https://github.com/tunnexio/tunnex/releases/download/v0.1.53/tnx-linux-${artifact.arch}";
     inherit (artifact) sha256;
   };
   dontUnpack = true;
@@ -19,7 +19,7 @@ in stdenvNoCC.mkDerivation {
   '';
   doInstallCheck = stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform;
   installCheckPhase = ''
-    test "$("$out/bin/tunnex" version)" = "v0.1.52"
+    test "$("$out/bin/tunnex" version)" = "v0.1.53"
     "$out/bin/tunnex" help
   '';
   meta = {
