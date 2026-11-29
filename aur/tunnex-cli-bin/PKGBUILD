@@ -1,6 +1,6 @@
 # Generated from a verified Tunnex release; not an AUR submission.
 pkgname=tunnex-cli-bin
-pkgver=0.1.53
+pkgver=0.1.55
 pkgrel=1
 pkgdesc='Tunnex Zero Trust command-line client'
 arch=('x86_64' 'aarch64')
@@ -11,8 +11,8 @@ conflicts=('tunnex-cli')
 optdepends=('wireguard-tools: tunnel up/down commands')
 source_x86_64=("tunnex-${pkgver}-x86_64::https://github.com/tunnexio/tunnex/releases/download/v${pkgver}/tnx-linux-amd64")
 source_aarch64=("tunnex-${pkgver}-aarch64::https://github.com/tunnexio/tunnex/releases/download/v${pkgver}/tnx-linux-arm64")
-sha256sums_x86_64=('40cf39375a36609fea0acc357aecd126516d43ae1f415d284b5caf41a58ac817')
-sha256sums_aarch64=('5a617d3159fe3940786a39cd09f71e6b40eacf7b6d7d9681f742c2f194f145c9')
+sha256sums_x86_64=('6d6fc787b70b0f9a85b69fd7a517902fb3141825dc11f1e76b97730e105921d3')
+sha256sums_aarch64=('c8a969d93676b98ce894543c7ae2e62ece12f614b8488e49a58aa90bdc3cbfb3')
 package() {
   install -Dm755 "$srcdir/tunnex-${pkgver}-${CARCH}" "$pkgdir/usr/bin/tunnex"
 }
