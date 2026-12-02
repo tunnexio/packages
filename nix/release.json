@@ -1,6 +1,6 @@
 {
-  "version": "0.1.57",
-  "tag": "v0.1.57",
-  "source_sha": "40403c84c8690ba3ce755b8d2a4fc7c5d4e04958",
-  "upstream_release": "https://github.com/tunnexio/tunnex/releases/tag/v0.1.57"
+  "version": "0.1.59",
+  "tag": "v0.1.59",
+  "source_sha": "113487f563731fbe4a23558f2a921c88c5884fa5",
+  "upstream_release": "https://github.com/tunnexio/tunnex/releases/tag/v0.1.59"
 }
