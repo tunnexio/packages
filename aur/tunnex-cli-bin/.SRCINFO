@@ -1,6 +1,6 @@
 pkgbase = tunnex-cli-bin
 	pkgdesc = Tunnex Zero Trust command-line client
-	pkgver = 0.1.60
+	pkgver = 0.1.61
 	pkgrel = 1
 	url = https://tunnex.io
 	arch = x86_64
@@ -9,9 +9,9 @@ pkgbase = tunnex-cli-bin
 	optdepends = wireguard-tools: tunnel up/down commands
 	provides = tunnex-cli
 	conflicts = tunnex-cli
-	source_x86_64 = tunnex-0.1.60-x86_64::https://github.com/tunnexio/tunnex/releases/download/v0.1.60/tnx-linux-amd64
-	sha256sums_x86_64 = 57936823abf4a94d5fe5ca919b6b92db36f9754e7b044faf01417f55e7602063
-	source_aarch64 = tunnex-0.1.60-aarch64::https://github.com/tunnexio/tunnex/releases/download/v0.1.60/tnx-linux-arm64
-	sha256sums_aarch64 = 52b982ecb3399c1a786bc92f6af3f76d88609a616b89f807e9c05ee56402b2d4
+	source_x86_64 = tunnex-0.1.61-x86_64::https://github.com/tunnexio/tunnex/releases/download/v0.1.61/tnx-linux-amd64
+	sha256sums_x86_64 = 5841f29ffd65f6cf42a2f11d340191ae2ed55552f043ae49a65203dc4feddf58
+	source_aarch64 = tunnex-0.1.61-aarch64::https://github.com/tunnexio/tunnex/releases/download/v0.1.61/tnx-linux-arm64
+	sha256sums_aarch64 = 6c03c9f92e00e46640b5bb96cd89e75d2aaafc6c0b0c35e94189c2c660a32038
 
 pkgname = tunnex-cli-bin
