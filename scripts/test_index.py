@@ -6,7 +6,7 @@ import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
-from index import verify, apk_destination
+from index import verify, apk_destination, retained_history
 
 class RepositoryBoundaryTests(unittest.TestCase):
     def test_unlisted_package_refused(self):
@@ -43,6 +43,18 @@ class RepositoryBoundaryTests(unittest.TestCase):
             package.write_bytes(stream('.SIGN.RSA.tunnex.rsa.pub', b'signature') +
                                 stream('.PKGINFO', b'pkgname = tunnex-cli\npkgver = 0.1.25-r1\narch = aarch64\n'))
             self.assertEqual(str(apk_destination(package)), 'alpine/aarch64/tunnex-cli-0.1.25-r1.apk')
+
+class RetentionTests(unittest.TestCase):
+    def test_keeps_the_newest_earlier_releases_only(self):
+        tags = [f'v0.1.{n}' for n in range(25, 66)]
+        self.assertEqual(retained_history(tags, 'v0.1.65', keep=3), ['v0.1.64', 'v0.1.63', 'v0.1.62'])
+        self.assertEqual(len(retained_history(tags, 'v0.1.65')), 9)
+
+    def test_orders_by_number_and_never_keeps_the_current_or_a_newer_release(self):
+        tags = ['v0.1.9', 'v0.1.10', 'v0.2.0', 'v0.1.10']
+        self.assertEqual(retained_history(tags, 'v0.1.10', keep=5), ['v0.1.9'])
+        self.assertEqual(retained_history(tags, 'v0.2.0', keep=1), ['v0.1.10'])
+        self.assertEqual(retained_history([], 'v0.1.1'), [])
 
 if __name__ == '__main__':
     unittest.main()
