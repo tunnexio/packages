@@ -167,11 +167,12 @@ the upstream stable tag, source marker, exact successful tag CI, and binary
 checksums. Packages are signed, installed in clean containers and tested before
 publication. A new public release in this repository stores derived packages;
 upstream releases are never rewritten. Existing package releases are verified and
-reused on retry. Pages indexes are rebuilt from all retained package releases.
+reused on retry. Pages indexes are rebuilt from the retained package releases.
 
-Repository storage stops at 800 MiB rather than silently deleting old versions.
-Migrate package storage before that threshold or the GitHub Pages limits are
-reached. CI releases are serialized and refuse version downgrades. A failed Pages
+The package repositories carry the newest ten releases: the one being published
+and the nine before it. Older releases stay on this repository's GitHub Releases
+page, signed as before, but can no longer be installed by version from apt, dnf,
+apk or pacman. Publication still stops if the repositories exceed 800 MiB. CI releases are serialized and refuse version downgrades. A failed Pages
 deployment is retried by dispatching the workflow; immutable packages are reused.
 
 Private GPG and APK signing keys are separate repository Actions secrets. Public

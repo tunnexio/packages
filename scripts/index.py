@@ -10,6 +10,17 @@ import subprocess
 from upstream import gh
 
 keyring = str(Path('keys/tunnex.asc').resolve())
+
+# The package repositories carry the release being published and the newest
+# earlier ones. Older releases stay on GitHub Releases, signed as before, but
+# are no longer installable by version from apt, dnf, apk or pacman.
+KEEP_PREVIOUS_RELEASES = 9
+
+def retained_history(tags, current, keep=KEEP_PREVIOUS_RELEASES):
+    """The newest `keep` release tags older than `current`, newest first."""
+    number = lambda tag: tuple(map(int, tag[1:].split('.')))
+    older = sorted({t for t in tags if number(t) < number(current)}, key=number, reverse=True)
+    return older[:keep]
 def verify(folder):
     subprocess.run(['gpg', '--batch', '--verify', 'SHA256SUMS.asc', 'SHA256SUMS'], cwd=folder, check=True)
     names = set()
@@ -50,6 +61,7 @@ def main():
     info = json.loads(Path('work/release.json').read_text())
     releases = json.loads(gh('api', '--paginate', '--slurp', f"repos/{os.environ['GITHUB_REPOSITORY']}/releases?per_page=100"))
     folders = [Path('dist')]
+    tags = []
     for page in releases:
         for release in page:
             if release['draft'] or release['prerelease']:
@@ -59,12 +71,12 @@ def main():
                 continue
             if tuple(map(int, tag[1:].split('.'))) > tuple(map(int, info['version'].split('.'))):
                 raise ValueError('Refusing repository downgrade')
-            if tag == info['tag']:
-                continue
-            folder = Path('work/history') / tag
-            folder.mkdir(parents=True, exist_ok=True)
-            subprocess.run(['gh', 'release', 'download', tag, '--dir', str(folder)], check=True)
-            folders.append(folder)
+            tags.append(tag)
+    for tag in retained_history(tags, info['tag']):
+        folder = Path('work/history') / tag
+        folder.mkdir(parents=True, exist_ok=True)
+        subprocess.run(['gh', 'release', 'download', tag, '--dir', str(folder)], check=True)
+        folders.append(folder)
     for folder in folders:
         for p in verify(folder):
             if p.suffix == '.deb':
@@ -81,7 +93,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, dest)
     if sum(p.stat().st_size for p in site.rglob('*') if p.is_file()) > 800 * 1024 * 1024:
-        raise ValueError('Repository exceeds 800 MiB: migrate storage before next promotion')
+        raise ValueError('Repository exceeds 800 MiB: lower KEEP_PREVIOUS_RELEASES or migrate storage')
     shutil.copyfile('README.md', site / 'README.md')
     shutil.copyfile('install.sh', site / 'install.sh')
     (site / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Tunnex packages</title><h1>Tunnex CLI packages</h1><p>Official signed package repositories.</p><p><a href="https://github.com/tunnexio/packages#installation">Installation instructions</a></p>')
